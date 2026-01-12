@@ -2,6 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --font-scale: 1;
+}
+
+/* Global font scaling helpers (change CSS var instead of pixel sizes) */
+html.font-scale-90 { --font-scale: 0.9; }
+html.font-scale-100 { --font-scale: 1; }
+html.font-scale-110 { --font-scale: 1.1; }
+html.font-scale-125 { --font-scale: 1.25; }
+html { font-size: calc(100% * var(--font-scale)); }
+
+/* High-contrast theme: yellow text on black background */
+body.high-contrast {
+    background-color: #000000;
+    color: #ffeb3b;
+}
+
+body.high-contrast *,
+body.high-contrast *::placeholder {
+    color: #ffeb3b !important;
+    border-color: #ffeb3b !important;
+}
+
+body.high-contrast a,
+body.high-contrast a:visited,
+body.high-contrast a:hover {
+    color: #ffeb3b !important;
+}
+
+body.high-contrast button,
+body.high-contrast .btn,
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea {
+    background-color: #000000 !important;
+    color: #ffeb3b !important;
+}
+
+body.high-contrast .bg-white,
+body.high-contrast .bg-gray-100,
+body.high-contrast .bg-gray-200,
+body.high-contrast .bg-gray-800,
+body.high-contrast .bg-gray-900,
+body.high-contrast .dark\:bg-gray-800,
+body.high-contrast .dark\:bg-gray-900 {
+    background-color: #000000 !important;
+}
+
+body.high-contrast .border-gray-100,
+body.high-contrast .border-gray-200,
+body.high-contrast .border-gray-700,
+body.high-contrast .border-gray-800,
+body.high-contrast .dark\:border-gray-700,
+body.high-contrast .dark\:border-gray-800 {
+    border-color: #ffeb3b !important;
+}
+
+.accessibility-toggle button {
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.accessibility-toggle button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.accessibility-toggle button:active {
+    transform: scale(0.98);
+}
+
 /* Accessibility: Screen reader only class */
 .sr-only {
     position: absolute;
@@ -30,8 +100,8 @@
 .hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
 .hero-left{flex:2 1 60%;min-width:260px}
 .hero-right{flex:1 1 30%;min-width:160px;display:flex;align-items:flex-start;justify-content:flex-end}
-.hero-title{font-weight:800;margin:0 0 16px 0;font-size:64px;line-height:1.05;text-align:left}
-.hero-body{font-size:20px;margin-top:12px;color:#ffffff}
+.hero-title{font-weight:800;margin:0 0 16px 0;font-size:calc(4rem * var(--font-scale));line-height:1.05;text-align:left}
+.hero-body{font-size:calc(1.25rem * var(--font-scale));margin-top:12px;color:#ffffff}
 
 @media (max-width:768px){
 	.hero{flex-direction:column}

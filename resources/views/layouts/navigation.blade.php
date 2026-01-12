@@ -39,47 +39,56 @@
                 </div>
             </div>
 
-            <!-- Settings Dropdown -->
-            @auth
-            <div class="hidden sm:flex sm:items-center sm:ms-6 gap-3">
-                <div class="text-sm font-medium text-white">Profil</div>
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button aria-label="Menu użytkownika - {{ Auth::user()->name }}" 
-                                aria-haspopup="true" 
-                                class="inline-flex items-center px-3 py-0.5 rounded-md bg-slate-800 dark:bg-slate-900 text-gray-100 dark:text-gray-200 text-sm font-medium leading-5 hover:bg-slate-700 dark:hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-150 ease-in-out">
-                            <span>{{ Auth::user()->name }}</span>
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex accessibility-toggle" aria-label="Ustawienia dostępności">
+                    <button type="button" data-font-smaller class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100" aria-label="Zmniejsz czcionkę">A-</button>
+                    <button type="button" data-font-reset class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100" aria-label="Domyślna czcionka">A</button>
+                    <button type="button" data-font-bigger class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100" aria-label="Zwiększ czcionkę">A+</button>
+                    <button type="button" data-contrast-toggle class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100" aria-pressed="false" aria-label="Tryb wysoki kontrast">HC</button>
+                </div>
 
-                            <svg class="fill-current h-4 w-4 ms-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                            </svg>
-                        </button>
-                    </x-slot>
+                <!-- Settings Dropdown -->
+                @auth
+                <div class="hidden sm:flex sm:items-center sm:ms-2 gap-3">
+                    <div class="text-sm font-medium text-white">Profil</div>
+                    <x-dropdown align="right" width="48">
+                        <x-slot name="trigger">
+                            <button aria-label="Menu użytkownika - {{ Auth::user()->name }}" 
+                                    aria-haspopup="true" 
+                                    class="inline-flex items-center px-3 py-0.5 rounded-md bg-slate-800 dark:bg-slate-900 text-gray-100 dark:text-gray-200 text-sm font-medium leading-5 hover:bg-slate-700 dark:hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-150 ease-in-out">
+                                <span>{{ Auth::user()->name }}</span>
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Twój profil') }}
-                        </x-dropdown-link>
-
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}" class="inline">
-                            @csrf
-                            <button type="submit" class="block w-full text-left px-4 py-2 text-sm leading-5 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
-                                {{ __('Wyloguj') }}
+                                <svg class="fill-current h-4 w-4 ms-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
                             </button>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <x-dropdown-link :href="route('profile.edit')">
+                                {{ __('Twój profil') }}
+                            </x-dropdown-link>
+
+                            <!-- Authentication -->
+                            <form method="POST" action="{{ route('logout') }}" class="inline">
+                                @csrf
+                                <button type="submit" class="block w-full text-left px-4 py-2 text-sm leading-5 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
+                                    {{ __('Wyloguj') }}
+                                </button>
+                            </form>
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+                @endauth
+                @guest
+                <div class="hidden sm:flex sm:items-center sm:ms-2 space-x-3">
+                    <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 dark:text-white bg-transparent hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md">Zaloguj się</a>
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md">Zarejestruj się</a>
+                    @endif
+                </div>
+                @endguest
             </div>
-            @endauth
-            @guest
-            <div class="hidden sm:flex sm:items-center sm:ms-6 space-x-3">
-                <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 dark:text-white bg-transparent hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md">Zaloguj się</a>
-                @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md">Zarejestruj się</a>
-                @endif
-            </div>
-            @endguest
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
@@ -120,6 +129,14 @@
                 @endif
             @endauth
         </div>
+        <div class="px-4 pb-3 border-t border-gray-200 dark:border-gray-600">
+            <div class="flex gap-2 accessibility-toggle" aria-label="Ustawienia dostępności">
+                <button type="button" data-font-smaller class="px-3 py-2 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100 w-full text-center" aria-label="Zmniejsz czcionkę">A-</button>
+                <button type="button" data-font-reset class="px-3 py-2 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100 w-full text-center" aria-label="Domyślna czcionka">A</button>
+                <button type="button" data-font-bigger class="px-3 py-2 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100 w-full text-center" aria-label="Zwiększ czcionkę">A+</button>
+                <button type="button" data-contrast-toggle class="px-3 py-2 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-100 w-full text-center" aria-pressed="false" aria-label="Tryb wysoki kontrast">HC</button>
+            </div>
+        </div>
         <!-- Responsive Settings Options -->
         @auth
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
@@ -155,3 +172,64 @@
         @endguest
     </div>
 </nav>
+
+@push('scripts')
+<script>
+(() => {
+    const fontKey = 'ui-font-scale';
+    const contrastKey = 'ui-contrast';
+    const root = document.documentElement;
+    const body = document.body;
+    const scales = ['90', '100', '110', '125'];
+
+    const applyPrefs = () => {
+        const storedScale = localStorage.getItem(fontKey) || '100';
+        const scale = scales.includes(storedScale) ? storedScale : '100';
+        root.classList.remove('font-scale-90', 'font-scale-100', 'font-scale-110', 'font-scale-125');
+        root.classList.add(`font-scale-${scale}`);
+
+        const contrastOn = localStorage.getItem(contrastKey) === 'on';
+        body.classList.toggle('high-contrast', contrastOn);
+        document.querySelectorAll('[data-contrast-toggle]').forEach(btn => {
+            btn.setAttribute('aria-pressed', contrastOn ? 'true' : 'false');
+        });
+    };
+
+    const bumpFont = (direction) => {
+        const current = localStorage.getItem(fontKey) || '100';
+        const idx = scales.indexOf(current);
+        const nextIdx = direction === 'up' ? Math.min(scales.length - 1, idx + 1) : Math.max(0, idx - 1);
+        localStorage.setItem(fontKey, scales[nextIdx]);
+        applyPrefs();
+    };
+
+    const resetFont = () => {
+        localStorage.setItem(fontKey, '100');
+        applyPrefs();
+    };
+
+    const toggleContrast = () => 
+        localStorage.setItem(contrastKey, localStorage.getItem(contrastKey) === 'on' ? 'off' : 'on');
+
+    document.addEventListener('DOMContentLoaded', () => {
+        applyPrefs();
+
+        document.querySelectorAll('[data-font-smaller]').forEach(btn =>
+            btn.addEventListener('click', () => bumpFont('down'))
+        );
+
+        document.querySelectorAll('[data-font-reset]').forEach(btn =>
+            btn.addEventListener('click', resetFont)
+        );
+
+        document.querySelectorAll('[data-font-bigger]').forEach(btn =>
+            btn.addEventListener('click', () => bumpFont('up'))
+        );
+
+        document.querySelectorAll('[data-contrast-toggle]').forEach(btn =>
+            btn.addEventListener('click', () => { toggleContrast(); applyPrefs(); })
+        );
+    });
+})();
+</script>
+@endpush
