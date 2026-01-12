@@ -50,10 +50,14 @@ class DoctorController extends Controller
         if ($request->filled('name')) {
             $query->whereHas('user', function ($q) {
                 $searchTerm = request('name');
-                $q->where(function($query) use ($searchTerm) {
+                $q->where(function($query) use ($searchTerm, $q) {
+                    $fullNameExpr = $q->getConnection()->getDriverName() === 'sqlite'
+                        ? "name || ' ' || surname"
+                        : "CONCAT(name, ' ', surname)";
+
                     $query->where('name', 'like', '%' . $searchTerm . '%')
                           ->orWhere('surname', 'like', '%' . $searchTerm . '%')
-                          ->orWhereRaw("CONCAT(name, ' ', surname) LIKE ?", ['%' . $searchTerm . '%']);
+                          ->orWhereRaw("$fullNameExpr LIKE ?", ['%' . $searchTerm . '%']);
                 });
             });
         }
