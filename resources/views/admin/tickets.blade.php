@@ -53,13 +53,15 @@
                                                 {{ $ticket->id }}
                                             </td>
                                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
-                                                <div>
+                                                <a href="{{ route('dashboard', ['tab' => 'doctors', 'user_id' => $ticket->doctor_id]) }}" class="block hover:text-blue-600 dark:hover:text-blue-400 underline">
                                                     <div class="font-medium">{{ $ticket->doctor->name }} {{ $ticket->doctor->surname }}</div>
                                                     <div class="text-xs text-gray-500 dark:text-gray-400">{{ $ticket->doctor->email }}</div>
-                                                </div>
+                                                </a>
                                             </td>
                                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
-                                                {{ $ticket->patient->name }} {{ $ticket->patient->surname }}
+                                                <a href="{{ route('dashboard', ['tab' => 'patients', 'user_id' => $ticket->patient_id]) }}" class="hover:text-blue-600 dark:hover:text-blue-400 underline">
+                                                    {{ $ticket->patient->name }} {{ $ticket->patient->surname }}
+                                                </a>
                                             </td>
                                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">

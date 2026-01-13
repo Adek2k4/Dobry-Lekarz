@@ -32,7 +32,7 @@
                                 @if(request('reveal_email') == $patient->id)
                                     <span class="text-gray-900 dark:text-gray-100 text-sm">{{ $patient->email }}</span>
                                 @else
-                                    <a href="{{ route('dashboard', ['tab' => 'patients', 'search' => request('search'), 'reveal_email' => $patient->id, 'page' => request('page')]) }}" class="px-2 py-1 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                    <a href="{{ route('dashboard', ['tab' => 'patients', 'user_id' => request('user_id'), 'search' => request('search'), 'reveal_email' => $patient->id, 'page' => request('page')]) }}" class="px-2 py-1 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                         Pokaż email
                                     </a>
                                 @endif
@@ -42,7 +42,7 @@
                                     @if(request('reveal_phone') == $patient->id)
                                         <span class="text-gray-900 dark:text-gray-100 text-sm">{{ $patient->phone }}</span>
                                     @else
-                                        <a href="{{ route('dashboard', ['tab' => 'patients', 'search' => request('search'), 'reveal_phone' => $patient->id, 'page' => request('page')]) }}" class="px-2 py-1 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                        <a href="{{ route('dashboard', ['tab' => 'patients', 'user_id' => request('user_id'), 'search' => request('search'), 'reveal_phone' => $patient->id, 'page' => request('page')]) }}" class="px-2 py-1 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                             Pokaż telefon
                                         </a>
                                     @endif

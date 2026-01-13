@@ -29,7 +29,7 @@ class DoctorsSeeder extends Seeder
         for ($i = 0; $i < 100; $i++) {
             $firstName = $faker->firstName();
             $lastName = $faker->lastName();
-            $email = $faker->unique()->safeEmail();
+            $email = $faker->safeEmail() . '.' . uniqid();
 
             $user = User::create([
                 'name' => $firstName,

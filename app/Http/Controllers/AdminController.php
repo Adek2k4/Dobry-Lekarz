@@ -49,6 +49,10 @@ class AdminController extends Controller
         
         $query = User::where('role_id', $patientRole->id);
         
+        if ($request->filled('user_id')) {
+            $query->where('id', $request->user_id);
+        }
+        
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
@@ -58,7 +62,11 @@ class AdminController extends Controller
             });
         }
         
-        $patients = $query->paginate(15)->appends(['tab' => 'patients', 'search' => $request->search]);
+        $patients = $query->paginate(15)->appends([
+            'tab' => 'patients',
+            'search' => $request->search,
+            'user_id' => $request->user_id,
+        ]);
         
         return ['patients' => $patients];
     }
@@ -70,6 +78,10 @@ class AdminController extends Controller
         $query = User::with(['doctorData.specialization', 'doctorData.address'])
             ->where('role_id', $doctorRole->id);
         
+        if ($request->filled('user_id')) {
+            $query->where('id', $request->user_id);
+        }
+        
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
@@ -79,7 +91,11 @@ class AdminController extends Controller
             });
         }
         
-        $doctors = $query->paginate(15)->appends(['tab' => 'doctors', 'search' => $request->search]);
+        $doctors = $query->paginate(15)->appends([
+            'tab' => 'doctors',
+            'search' => $request->search,
+            'user_id' => $request->user_id,
+        ]);
         
         return ['doctors' => $doctors];
     }

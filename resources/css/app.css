@@ -40,6 +40,15 @@ body.high-contrast textarea {
     color: #ffeb3b !important;
 }
 
+/* Force all bg-* elements (including link-CTAs) to switch in high contrast */
+body.high-contrast [class*="bg-"] {
+    background-color: #000000 !important;
+    color: #ffeb3b !important;
+    border-color: #ffeb3b !important;
+    border-width: 2px !important;
+    border-style: solid !important;
+}
+
 body.high-contrast .bg-white,
 body.high-contrast .bg-gray-100,
 body.high-contrast .bg-gray-200,
