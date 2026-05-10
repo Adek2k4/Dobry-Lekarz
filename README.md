@@ -47,6 +47,13 @@ Alternatywnie mozesz uruchomic wszystko jednoczesnie:
 composer run dev
 ```
 
+## Zrzuty ekranu
+![Ekran 1](assets/Zrzut%20ekranu%202026-05-10%20213033.png)
+![Ekran 2](assets/Zrzut%20ekranu%202026-05-10%20213044.png)
+![Ekran 3](assets/Zrzut%20ekranu%202026-05-10%20213317.png)
+![Ekran 4](assets/Zrzut%20ekranu%202026-05-10%20213430.png)
+![Ekran 5](assets/Zrzut%20ekranu%202026-05-10%20213448.png)
+
 ## Dane startowe
 - admin: a@a.a / qwerasdf
 - konta testowe (lekarze i pacjenci): haslo to "password"
